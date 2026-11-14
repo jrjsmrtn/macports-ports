@@ -97,6 +97,11 @@ if {${driver} eq ""} {
     configure.args-append \
                     -DADBC_DRIVER_MANAGER=OFF
     if {${driver} eq "sqlite"} {
+        # Two returns of a move-only Status into Result<T> rely on C++20's
+        # implicit move (P1825), which older clangs do not apply in C++17.
+        revision    2
+        patchfiles-append \
+                    patch-sqlite-move-status.diff
         configure.args-append \
                     -DADBC_DRIVER_SQLITE=ON \
                     -DADBC_DRIVER_POSTGRESQL=OFF \

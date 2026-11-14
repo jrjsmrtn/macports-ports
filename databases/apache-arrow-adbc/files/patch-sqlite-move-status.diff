@@ -1,0 +1,20 @@
+--- c/driver/sqlite/sqlite.cc.orig
++++ c/driver/sqlite/sqlite.cc
+@@ -537,7 +537,7 @@
+         status = status::fmt::IO("failed to open '{}': failed to allocate memory", uri_);
+       }
+       (void)sqlite3_close(conn);
+-      return status;
++      return std::move(status);
+     }
+     return conn;
+   }
+@@ -1058,7 +1058,7 @@
+     }
+ 
+     if (status_code != ADBC_STATUS_OK) {
+-      return status;
++      return std::move(status);
+     }
+     return row_count;
+   }
